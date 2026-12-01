@@ -26,6 +26,7 @@ describe 'puppet_operational_dashboards' do
         initial_org: 'puppetlabs',
         token: nil,
         token_file: '/root/.influxdb_token',
+        repo_gpg_key_id: '24C975CBA61A024EE1B631787C3D57159FC2F927',
       )
 
       is_expected.to contain_influxdb_org('puppetlabs').that_requires('Class[influxdb]')
