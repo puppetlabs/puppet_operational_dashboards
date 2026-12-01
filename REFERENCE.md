@@ -63,6 +63,7 @@ The following parameters are available in the `puppet_operational_dashboards` cl
 * [`use_ssl`](#-puppet_operational_dashboards--use_ssl)
 * [`use_system_store`](#-puppet_operational_dashboards--use_system_store)
 * [`influxdb_token_file`](#-puppet_operational_dashboards--influxdb_token_file)
+* [`repo_gpg_key_id`](#-puppet_operational_dashboards--repo_gpg_key_id)
 * [`telegraf_token`](#-puppet_operational_dashboards--telegraf_token)
 * [`include_pe_metrics`](#-puppet_operational_dashboards--include_pe_metrics)
 * [`manage_system_board`](#-puppet_operational_dashboards--manage_system_board)
@@ -181,6 +182,14 @@ lookup(influxdb::token_file, undef, undef, $facts['identity']['user'] ? {
       default => "/home/${facts['identity']['user']}/.influxdb_token"
   })
 ```
+
+##### <a name="-puppet_operational_dashboards--repo_gpg_key_id"></a>`repo_gpg_key_id`
+
+Data type: `String[1]`
+
+InfluxDB repository GPG signing key fingerprint.
+
+Default value: `'24C975CBA61A024EE1B631787C3D57159FC2F927'`
 
 ##### <a name="-puppet_operational_dashboards--telegraf_token"></a>`telegraf_token`
 

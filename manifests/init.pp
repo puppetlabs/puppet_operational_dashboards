@@ -35,6 +35,8 @@
 #   Location on disk of an InfluxDB admin token.
 #   This file is written to by the influxdb class during installation and read by the type and providers,
 #   as well Deferred functions in this module.
+# @param repo_gpg_key_id
+#   InfluxDB repository GPG signing key fingerprint.
 # @param telegraf_token
 #   Telegraf token in Sensitive format.
 # @param include_pe_metrics
@@ -58,6 +60,7 @@ class puppet_operational_dashboards (
       'root'  => '/root/.influxdb_token',
       default => "/home/${facts['identity']['user']}/.influxdb_token"
   }),
+  String[1] $repo_gpg_key_id = '24C975CBA61A024EE1B631787C3D57159FC2F927',
   Boolean $manage_telegraf = true,
   Boolean $manage_telegraf_token = true,
   Boolean $use_ssl = true,
@@ -83,6 +86,7 @@ class puppet_operational_dashboards (
       use_system_store => $use_system_store,
       initial_org      => $initial_org,
       token_file       => $influxdb_token_file,
+      repo_gpg_key_id  => $repo_gpg_key_id,
     }
 
     influxdb_org { $initial_org:
